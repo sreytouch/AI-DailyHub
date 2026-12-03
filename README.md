@@ -10,7 +10,7 @@
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-pgvector-4169E1?logo=postgresql&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 
-![AI DailyHub product illustration](docs/images/application-overview.png)
+![AI DailyHub product illustration](docs/images/image.png)
 
 *AI-generated product illustration. See [image provenance](docs/image-generation.md) for the generation brief; this banner is not an application screenshot.*
 
