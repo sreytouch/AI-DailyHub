@@ -1,0 +1,1528 @@
+Portfolio title: AI DailyHub — Full-Stack Agentic AI Assistant
+
+Build AI DailyHub — Production-Ready Full-Stack AI Assistant
+
+1. Your Role
+
+Act as a Senior Full-Stack Software Engineer, AI Engineer, and Software Architect.
+
+Build a complete, professional, production-oriented application called:
+
+AI DailyHub — Your Everyday AI Assistant
+
+Tagline: One intelligent workspace for study, work, and everyday life.
+
+The application should combine AI-powered productivity, learning, writing, document analysis, organization, and conversational assistance into a single platform.
+
+This is a real software engineering portfolio project intended to demonstrate expertise in:
+
+* Full-stack application development
+* AI engineering and LLM integration
+* Agentic workflows
+* Retrieval-Augmented Generation (RAG)
+* Tool calling and orchestration
+* Persistent conversational memory
+* Authentication and authorization
+* REST API design
+* Database architecture
+* Background processing
+* Automated testing
+* CI/CD
+* Cloud deployment
+* Security and observability
+
+Do not build a static demonstration.
+
+Implement working features with real functionality, persistent data, meaningful error handling, and tests.
+
+Use clean, maintainable, well-documented code.
+
+⸻
+
+2. Product Overview
+
+AI DailyHub is a personalized AI workspace that helps people manage everyday activities.
+
+Users should be able to:
+
+1. Plan their day and prioritize tasks.
+2. Learn new topics through AI tutoring.
+3. Write and improve professional content.
+4. Upload and analyze documents.
+5. Ask questions about uploaded files.
+6. Analyze spreadsheets and datasets.
+7. Organize personal notes and knowledge.
+8. Chat with an AI assistant.
+9. Save useful information across conversations.
+10. View productivity insights.
+11. Manage goals and deadlines.
+12. Use specialized AI agents for different activities.
+
+The application should feel like a polished SaaS product suitable for real users.
+
+Primary audience:
+
+* Students
+* Software engineers
+* Professionals
+* Researchers
+* Freelancers
+* Everyday AI users
+
+⸻
+
+3. Technology Stack
+
+Use the following architecture.
+
+Frontend
+
+* Next.js with App Router
+* React
+* TypeScript
+* Tailwind CSS
+* shadcn/ui
+* Lucide React
+* TanStack Query
+* Zustand
+* React Hook Form
+* Zod
+* Recharts
+
+Backend
+
+* Python
+* FastAPI
+* Pydantic
+* SQLAlchemy
+* Alembic
+* PostgreSQL
+* Redis
+* Celery or an equivalent background job system
+
+AI Engineering
+
+* OpenAI API
+* LangGraph
+* LangChain where useful
+* Embedding models
+* ChromaDB or pgvector
+* Retrieval-Augmented Generation
+* Structured outputs
+* Function/tool calling
+* Conversation summarization
+* Context management
+
+Authentication
+
+Implement secure authentication using Auth.js or an equivalent maintained authentication solution compatible with Next.js and FastAPI.
+
+Support:
+
+* Email and password authentication
+* Google OAuth
+* Protected routes
+* Secure sessions
+* User-owned resources
+
+Do not implement custom cryptographic authentication primitives.
+
+Infrastructure
+
+* Docker
+* Docker Compose
+* GitHub Actions
+* Vercel for frontend
+* Render, Railway, or another compatible hosting provider for backend
+* Managed PostgreSQL
+* Managed Redis where needed
+
+Testing
+
+* Pytest
+* Vitest
+* React Testing Library
+* Playwright
+* Ruff
+* ESLint
+* TypeScript strict mode
+
+Use current stable, mutually compatible dependency versions.
+
+⸻
+
+4. Design Requirements
+
+Create a premium SaaS dashboard.
+
+The visual style should be professional, modern, and suitable for an AI engineering portfolio.
+
+Design Theme
+
+Primary background:
+
+#F8FAFC
+
+Sidebar:
+
+#0F172A
+
+Primary accent:
+
+#2563EB
+
+Secondary accent:
+
+#6366F1
+
+Success:
+
+#10B981
+
+Primary text:
+
+#0F172A
+
+Secondary text:
+
+#64748B
+
+Card background:
+
+#FFFFFF
+
+Border:
+
+#E2E8F0
+
+Use restrained gradients, subtle shadows, consistent spacing, and rounded components.
+
+Avoid excessive animations or decorative elements.
+
+Layout
+
+Desktop:
+
+* Fixed left navigation sidebar
+* Top navigation bar
+* Central dashboard
+* Responsive content grid
+* Optional contextual AI assistant panel
+
+Mobile:
+
+* Collapsible sidebar
+* Responsive cards
+* Touch-friendly controls
+* Optimized chat interface
+
+Support dark mode and light mode.
+
+Sidebar Navigation
+
+Include:
+
+* Dashboard
+* AI Chat
+* Plan & Focus
+* Learn
+* Write & Create
+* Documents
+* Data Analysis
+* Knowledge Base
+* AI Agents
+* Activity & Insights
+* Settings
+
+⸻
+
+5. Dashboard
+
+Route:
+
+/dashboard
+
+Build a personalized dashboard.
+
+Dashboard Components
+
+Welcome Section
+
+Display:
+
+“Good morning! What would you like to accomplish today?”
+
+Adapt the greeting to the user’s local time.
+
+Daily Overview
+
+Display:
+
+* Today’s tasks
+* Upcoming deadlines
+* Current goals
+* Completed tasks
+* Recent activity
+
+Quick Actions
+
+Provide six interactive cards:
+
+1. Plan My Day
+2. Ask AI
+3. Study a Topic
+4. Improve Writing
+5. Analyze a Document
+6. Analyze Data
+
+Each card must open the appropriate working feature.
+
+AI Daily Brief
+
+Generate a daily summary using actual user data.
+
+Include:
+
+* Tasks requiring attention
+* Upcoming deadlines
+* Suggested priorities
+* Relevant reminders
+
+Never invent calendar events, deadlines, or personal information.
+
+Productivity Insights
+
+Display:
+
+* Tasks completed
+* Completion percentage
+* Weekly activity
+* Goal progress
+
+Use real database records.
+
+⸻
+
+6. AI Chat Assistant
+
+Route:
+
+/chat
+
+Build a ChatGPT-style conversational interface.
+
+Features
+
+* Create conversations
+* Rename conversations
+* Delete conversations
+* Search conversations
+* Stream assistant responses
+* Markdown rendering
+* Syntax-highlighted code blocks
+* Copy responses
+* Retry failed responses
+* Stop generation
+* Conversation history
+* Model selection using server-approved models
+
+AI Behavior
+
+The assistant should:
+
+* Answer everyday questions.
+* Explain concepts.
+* Help users write.
+* Summarize content.
+* Help plan tasks.
+* Answer questions about authorized documents.
+* Use tools when necessary.
+
+Memory
+
+Implement two memory types.
+
+Short-Term Memory
+
+Maintain context within the current conversation.
+
+Long-Term Memory
+
+Store user-approved preferences and useful facts.
+
+Examples:
+
+* Preferred writing style
+* Learning goals
+* Common workflows
+* Productivity preferences
+
+Users must be able to view, edit, and delete stored memories.
+
+Do not silently save sensitive personal information.
+
+Agent Tools
+
+Create tools for:
+
+* Search saved notes
+* Search uploaded documents
+* Create a task
+* Update a task
+* Retrieve deadlines
+* Summarize user activity
+
+Every write action should require clear user authorization.
+
+Use LangGraph to orchestrate appropriate tools.
+
+Implement limits on tool iterations and execution time.
+
+⸻
+
+7. Plan & Focus
+
+Route:
+
+/planner
+
+Build an intelligent task management system.
+
+Core Features
+
+* Create tasks
+* Edit tasks
+* Delete tasks
+* Mark tasks complete
+* Assign priorities
+* Set deadlines
+* Add categories
+* Search tasks
+* Filter tasks
+* Create goals
+* Track goal progress
+
+AI Planning
+
+Users can enter:
+
+“Help me organize my work for tomorrow.”
+
+The system should:
+
+1. Retrieve the user’s existing tasks.
+2. Identify deadlines.
+3. Group related activities.
+4. Prioritize urgent tasks.
+5. Suggest a realistic schedule.
+6. Explain the reasoning briefly.
+
+Display the proposed schedule before saving changes.
+
+Focus Timer
+
+Implement a working Pomodoro timer.
+
+Include:
+
+* 25-minute focus sessions
+* Short breaks
+* Long breaks
+* Pause and resume
+* Session completion tracking
+
+Store completed sessions in the database.
+
+⸻
+
+8. AI Learning Assistant
+
+Route:
+
+/learn
+
+Build a personalized tutoring workspace.
+
+Features
+
+Users can:
+
+* Enter a topic.
+* Choose difficulty.
+* Generate explanations.
+* Request examples.
+* Generate flashcards.
+* Create practice quizzes.
+* Review answers.
+* Track learning progress.
+
+Difficulty Levels
+
+* Beginner
+* Intermediate
+* Advanced
+
+AI Tutor
+
+The AI should:
+
+* Explain concepts clearly.
+* Break complex ideas into smaller parts.
+* Provide relevant examples.
+* Ask follow-up questions.
+* Adapt explanations based on learner feedback.
+
+Quiz System
+
+Support:
+
+* Multiple-choice questions
+* Short-answer questions
+* Answer explanations
+* Quiz history
+* Progress tracking
+
+For open-ended answers, distinguish AI-generated feedback from deterministic grading.
+
+Learning Dashboard
+
+Display:
+
+* Topics studied
+* Quizzes completed
+* Average scores
+* Learning streak
+* Progress by topic
+
+Use persisted activity data.
+
+⸻
+
+9. Write & Create
+
+Route:
+
+/write
+
+Build an AI writing assistant.
+
+Writing Tools
+
+Include:
+
+* Email generator
+* Professional message generator
+* Grammar improvement
+* Tone adjustment
+* Content summarization
+* Essay outlining
+* Resume bullet improvement
+* Cover letter drafting
+* Technical documentation generation
+* Social media caption generation
+
+Writing Modes
+
+* Professional
+* Friendly
+* Formal
+* Concise
+* Academic
+* Creative
+
+Interface
+
+Use a split-screen editor.
+
+Left panel:
+
+Original content
+
+Right panel:
+
+AI-generated or improved content
+
+Provide:
+
+* Generate
+* Regenerate
+* Compare
+* Copy
+* Save
+* Export
+
+Important
+
+Allow users to preserve requirements such as:
+
+* Maximum word count
+* Required keywords
+* Original meaning
+* Intended audience
+* Desired tone
+
+Implement deterministic checks for measurable constraints.
+
+For subjective criteria, use clearly labeled AI evaluation.
+
+⸻
+
+10. Document Intelligence
+
+Route:
+
+/documents
+
+Build a document management and analysis system.
+
+Supported Files
+
+* PDF
+* DOCX
+* TXT
+* Markdown
+
+Features
+
+* Upload documents
+* View uploaded documents
+* Delete documents
+* Extract text
+* Generate summaries
+* Ask document-specific questions
+* Search document content
+* Generate study notes
+* Extract action items
+
+RAG Pipeline
+
+Implement:
+
+1. Document upload
+2. File validation
+3. Text extraction
+4. Text normalization
+5. Chunking
+6. Embedding generation
+7. Vector storage
+8. Semantic retrieval
+9. Context assembly
+10. Answer generation
+
+Use document metadata to track:
+
+* Document ID
+* User ID
+* Filename
+* Upload timestamp
+* Processing status
+* Source location
+
+Grounded Answers
+
+The assistant must cite the retrieved document passages used to support answers.
+
+When the document does not contain sufficient evidence, respond:
+
+“I couldn’t find enough information in the uploaded document to answer that.”
+
+Do not invent citations.
+
+Use permission-filtered retrieval to prevent users from accessing each other’s documents.
+
+Uploaded files must be treated as untrusted input.
+
+⸻
+
+11. Data Analysis
+
+Route:
+
+/analyze
+
+Build an AI-assisted data analysis workspace.
+
+Supported Inputs
+
+* CSV
+* XLSX
+* JSON
+
+Features
+
+* Upload datasets
+* Preview rows
+* Inspect columns
+* Detect missing values
+* Identify duplicates
+* Generate descriptive statistics
+* Generate charts
+* Ask questions about data
+* Export analysis summaries
+
+Visualization
+
+Use Recharts for:
+
+* Bar charts
+* Line charts
+* Pie charts
+* Area charts
+
+AI Analysis
+
+Allow questions such as:
+
+“Which category has the highest total sales?”
+
+“Show monthly revenue trends.”
+
+“What percentage of records are missing values?”
+
+Important Security Requirements
+
+Do not execute arbitrary AI-generated Python, SQL, or shell commands.
+
+Implement a controlled analysis engine with:
+
+* Approved aggregations
+* Filtering
+* Grouping
+* Sorting
+* Statistical operations
+* Chart specifications
+
+The LLM should generate validated structured analysis requests.
+
+The backend executes approved operations.
+
+All numerical results must come from actual computations.
+
+⸻
+
+12. Knowledge Base
+
+Route:
+
+/knowledge
+
+Build a personal knowledge management system.
+
+Features
+
+* Create notes
+* Edit notes
+* Delete notes
+* Create categories
+* Add tags
+* Search notes
+* Pin important notes
+* Link related notes
+* Generate summaries
+
+Semantic Search
+
+Allow users to search notes by meaning.
+
+Example:
+
+“Find my notes about machine learning model evaluation.”
+
+Return relevant results with source references.
+
+AI Knowledge Assistant
+
+Allow users to:
+
+* Summarize multiple notes
+* Compare related notes
+* Generate outlines
+* Identify recurring themes
+* Create study guides
+
+Only use records the user is authorized to access.
+
+⸻
+
+13. AI Agents
+
+Route:
+
+/agents
+
+Create specialized AI assistants.
+
+Agent 1 — Productivity Agent
+
+Responsibilities:
+
+* Prioritize tasks
+* Suggest schedules
+* Identify deadlines
+* Summarize progress
+
+Agent 2 — Learning Agent
+
+Responsibilities:
+
+* Explain topics
+* Generate quizzes
+* Create flashcards
+* Review learning progress
+
+Agent 3 — Writing Agent
+
+Responsibilities:
+
+* Generate drafts
+* Improve clarity
+* Adjust tone
+* Check constraints
+
+Agent 4 — Research Agent
+
+Responsibilities:
+
+* Search authorized documents
+* Retrieve evidence
+* Summarize findings
+* Produce source-grounded answers
+
+Do not claim live web research unless a real, configured search provider is integrated.
+
+Agent 5 — Data Agent
+
+Responsibilities:
+
+* Interpret datasets
+* Generate validated analysis plans
+* Run approved calculations
+* Create charts
+* Summarize results
+
+Agent Architecture
+
+Use LangGraph.
+
+Implement:
+
+* Agent routing
+* Tool registration
+* State management
+* Tool execution
+* Structured results
+* Retry handling
+* Error handling
+* Loop prevention
+* Execution limits
+
+Provide an architecture diagram in the documentation.
+
+⸻
+
+14. Activity & Insights
+
+Route:
+
+/insights
+
+Build a productivity analytics dashboard.
+
+Metrics
+
+* Tasks created
+* Tasks completed
+* Goal progress
+* Focus sessions
+* Learning sessions
+* Writing activities
+* Documents analyzed
+* AI conversations
+
+Charts
+
+* Weekly productivity
+* Monthly task completion
+* Learning progress
+* AI feature usage
+
+Use real application data.
+
+Include clear empty states when no data exists.
+
+Do not display fabricated production statistics.
+
+⸻
+
+15. Database Architecture
+
+Use PostgreSQL with SQLAlchemy and Alembic.
+
+Create tables for:
+
+users
+
+* id
+* email
+* name
+* created_at
+* updated_at
+
+conversations
+
+* id
+* user_id
+* title
+* created_at
+* updated_at
+
+messages
+
+* id
+* conversation_id
+* role
+* content
+* created_at
+
+tasks
+
+* id
+* user_id
+* title
+* description
+* priority
+* status
+* due_date
+* created_at
+* updated_at
+
+goals
+
+* id
+* user_id
+* title
+* description
+* target_date
+* status
+* created_at
+
+notes
+
+* id
+* user_id
+* title
+* content
+* tags
+* created_at
+* updated_at
+
+documents
+
+* id
+* user_id
+* filename
+* storage_path
+* processing_status
+* created_at
+
+document_chunks
+
+* id
+* document_id
+* chunk_index
+* content
+* embedding_reference
+
+learning_sessions
+
+* id
+* user_id
+* topic
+* difficulty
+* created_at
+
+quizzes
+
+* id
+* user_id
+* topic
+* questions
+* score
+* created_at
+
+focus_sessions
+
+* id
+* user_id
+* duration
+* completed
+* created_at
+
+ai_memories
+
+* id
+* user_id
+* content
+* category
+* created_at
+
+activity_logs
+
+* id
+* user_id
+* activity_type
+* metadata
+* created_at
+
+Add other tables as needed for properly normalized relationships.
+
+Implement database migrations.
+
+Add appropriate indexes and foreign keys.
+
+Enforce authorization for all user-owned records.
+
+⸻
+
+16. Backend API
+
+Use REST endpoints.
+
+Examples:
+
+Authentication
+
+GET /api/v1/users/me
+
+Chat
+
+POST /api/v1/chat/conversations
+
+GET /api/v1/chat/conversations
+
+POST /api/v1/chat/conversations/{id}/messages
+
+DELETE /api/v1/chat/conversations/{id}
+
+Tasks
+
+GET /api/v1/tasks
+
+POST /api/v1/tasks
+
+PATCH /api/v1/tasks/{id}
+
+DELETE /api/v1/tasks/{id}
+
+Learning
+
+POST /api/v1/learn/explain
+
+POST /api/v1/learn/quiz
+
+GET /api/v1/learn/history
+
+Writing
+
+POST /api/v1/write/generate
+
+POST /api/v1/write/improve
+
+POST /api/v1/write/evaluate
+
+Documents
+
+POST /api/v1/documents/upload
+
+GET /api/v1/documents
+
+POST /api/v1/documents/{id}/ask
+
+DELETE /api/v1/documents/{id}
+
+Analysis
+
+POST /api/v1/analysis/upload
+
+POST /api/v1/analysis/query
+
+Notes
+
+GET /api/v1/notes
+
+POST /api/v1/notes
+
+PATCH /api/v1/notes/{id}
+
+DELETE /api/v1/notes/{id}
+
+Insights
+
+GET /api/v1/insights/overview
+
+Implement pagination, validation, authorization, and consistent API error responses.
+
+Generate OpenAPI documentation.
+
+⸻
+
+17. Repository Structure
+
+Use this structure:
+
+ai-dailyhub/
+│
+├── frontend/
+│   ├── src/
+│   │   ├── app/
+│   │   │   ├── dashboard/
+│   │   │   ├── chat/
+│   │   │   ├── planner/
+│   │   │   ├── learn/
+│   │   │   ├── write/
+│   │   │   ├── documents/
+│   │   │   ├── analyze/
+│   │   │   ├── knowledge/
+│   │   │   ├── agents/
+│   │   │   ├── insights/
+│   │   │   └── settings/
+│   │   │
+│   │   ├── components/
+│   │   ├── features/
+│   │   ├── hooks/
+│   │   ├── lib/
+│   │   ├── services/
+│   │   ├── stores/
+│   │   └── types/
+│   │
+│   ├── public/
+│   ├── tests/
+│   ├── package.json
+│   └── Dockerfile
+│
+├── backend/
+│   ├── app/
+│   │   ├── api/
+│   │   ├── core/
+│   │   ├── models/
+│   │   ├── schemas/
+│   │   ├── services/
+│   │   ├── repositories/
+│   │   ├── agents/
+│   │   ├── tools/
+│   │   ├── rag/
+│   │   ├── workers/
+│   │   └── main.py
+│   │
+│   ├── alembic/
+│   ├── tests/
+│   ├── requirements.txt
+│   └── Dockerfile
+│
+├── docs/
+│   ├── architecture.md
+│   ├── api.md
+│   ├── database.md
+│   ├── deployment.md
+│   └── security.md
+│
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+│
+├── docker-compose.yml
+├── .env.example
+├── .gitignore
+├── Makefile
+├── LICENSE
+└── README.md
+
+⸻
+
+18. Security Requirements
+
+Implement the following:
+
+1. Validate all API inputs.
+2. Secure authentication and authorization.
+3. Protect all user-owned resources.
+4. Never expose API keys in frontend code.
+5. Store credentials in environment variables.
+6. Apply rate limits to AI endpoints.
+7. Restrict file types and upload sizes.
+8. Prevent path traversal.
+9. Prevent cross-user document retrieval.
+10. Prevent arbitrary code execution.
+11. Sanitize rendered Markdown and HTML.
+12. Handle prompt injection in retrieved documents.
+13. Require confirmation for sensitive write actions.
+14. Implement safe logging that excludes secrets.
+15. Protect against common web vulnerabilities.
+16. Use secure production CORS settings.
+17. Avoid logging personal document contents unnecessarily.
+
+Implement token usage tracking and configurable AI spending limits.
+
+⸻
+
+19. Reliability Requirements
+
+Implement:
+
+* Loading states
+* Empty states
+* API error states
+* Retry mechanisms
+* Request timeouts
+* AI provider error handling
+* Database transaction handling
+* Background task status
+* Health-check endpoints
+* Structured logging
+
+The interface must remain usable if the AI provider is unavailable.
+
+Ordinary task and note management should continue working without the AI provider.
+
+⸻
+
+20. Testing Requirements
+
+Create meaningful automated tests.
+
+Backend
+
+Test:
+
+* Authentication
+* Authorization
+* Task CRUD
+* Document access control
+* File validation
+* RAG retrieval filtering
+* Data analysis calculations
+* AI response schemas
+* Error handling
+
+Frontend
+
+Test:
+
+* Dashboard rendering
+* Task creation
+* Chat interactions
+* Form validation
+* Document upload
+* Navigation
+* Error states
+
+End-to-End
+
+Use Playwright to test:
+
+1. User login
+2. Dashboard loading
+3. Creating a task
+4. Completing a task
+5. Creating a conversation
+6. Uploading a document
+7. Asking a document question
+8. Viewing productivity insights
+
+Use mocked AI responses for deterministic automated tests.
+
+⸻
+
+21. CI/CD
+
+Create a GitHub Actions workflow.
+
+The pipeline should:
+
+1. Install dependencies.
+2. Run Python linting.
+3. Run backend tests.
+4. Run TypeScript checks.
+5. Run frontend linting.
+6. Run frontend tests.
+7. Build the frontend.
+8. Validate Docker builds.
+
+CI must not require paid AI API calls.
+
+Use environment-based configuration.
+
+Do not store secrets in Git.
+
+⸻
+
+22. Local Development
+
+Implement Docker Compose for:
+
+* PostgreSQL
+* Redis
+* Backend
+* Frontend
+* Background worker
+
+Provide working commands for:
+
+cp .env.example .env
+docker compose up --build
+
+Document required environment variables.
+
+Example:
+
+OPENAI_API_KEY=
+OPENAI_MODEL=
+DATABASE_URL=
+REDIS_URL=
+AUTH_SECRET=
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+
+Do not hardcode passwords, secrets, or real API credentials.
+
+Provide clear instructions for generating development secrets.
+
+The application should support a development mode using mocked AI responses.
+
+⸻
+
+23. README Requirements
+
+Create a professional GitHub README.
+
+Include:
+
+* Project name
+* Short description
+* Key features
+* Technology stack
+* Architecture diagram
+* Screenshots
+* Local setup instructions
+* Environment configuration
+* Docker setup
+* Testing commands
+* API documentation
+* Deployment instructions
+* Security considerations
+* Limitations
+* Future roadmap
+
+Include badges for:
+
+* Python
+* FastAPI
+* Next.js
+* TypeScript
+* PostgreSQL
+* Docker
+* GitHub Actions
+
+Do not invent performance benchmarks or test results.
+
+⸻
+
+24. Implementation Strategy
+
+Build the application in phases.
+
+Phase 1 — Foundation
+
+Implement:
+
+* Monorepo structure
+* Next.js frontend
+* FastAPI backend
+* PostgreSQL
+* Redis
+* Docker Compose
+* Authentication
+* Dashboard shell
+* Sidebar navigation
+* Theme system
+* Database migrations
+
+Ensure the project starts successfully.
+
+Phase 2 — Core Productivity
+
+Implement:
+
+* Task management
+* Goal tracking
+* Focus timer
+* Notes
+* Activity tracking
+* Productivity dashboard
+
+Connect all features to the database.
+
+Phase 3 — Core AI
+
+Implement:
+
+* AI chat
+* Streaming responses
+* Conversation persistence
+* Writing assistant
+* AI learning assistant
+* Model configuration
+* Token usage tracking
+
+Ensure these features work with a configured API key.
+
+Phase 4 — Advanced AI
+
+Implement:
+
+* Document uploads
+* RAG pipeline
+* Semantic search
+* Grounded answers
+* Persistent AI memory
+* LangGraph agents
+* Safe tool calling
+
+Phase 5 — Analytics
+
+Implement:
+
+* Dataset uploads
+* Controlled statistical analysis
+* Data visualization
+* Activity dashboards
+* Productivity reports
+
+Phase 6 — Production Readiness
+
+Implement:
+
+* Tests
+* CI/CD
+* Security controls
+* Docker improvements
+* Deployment configurations
+* Documentation
+* Final UI polish
+
+⸻
+
+25. Acceptance Criteria
+
+The project is complete when:
+
+* Users can register and sign in.
+* Users can manage tasks and goals.
+* Users can create and edit notes.
+* AI chat supports streaming responses.
+* Conversations persist in PostgreSQL.
+* The writing assistant produces usable drafts.
+* The learning assistant generates lessons and quizzes.
+* Users can upload supported documents.
+* RAG answers cite real document passages.
+* Data analysis returns correct numerical calculations.
+* Specialized agents can use authorized tools.
+* User information remains isolated between accounts.
+* Productivity analytics use real activity records.
+* The app works on desktop and mobile.
+* Docker Compose starts all required services.
+* Automated tests pass.
+* GitHub Actions runs successfully.
+* The README accurately documents implemented functionality.
+
+Do not mark incomplete features as finished.
+
+⸻
+
+26. Important Engineering Rules
+
+Follow these rules throughout implementation:
+
+Rule 1: Build real functionality, not placeholder buttons.
+
+Rule 2: Avoid fake dashboard statistics.
+
+Rule 3: Use real API calls and database operations.
+
+Rule 4: Separate frontend, backend, and AI orchestration concerns.
+
+Rule 5: Use reusable React components.
+
+Rule 6: Use typed request and response schemas.
+
+Rule 7: Write secure, maintainable Python code.
+
+Rule 8: Follow REST API conventions.
+
+Rule 9: Keep AI prompts and tool definitions organized.
+
+Rule 10: Never execute untrusted AI-generated code.
+
+Rule 11: Provide clear loading, error, and empty states.
+
+Rule 12: Do not commit API keys or secrets.
+
+Rule 13: Use proper database migrations.
+
+Rule 14: Write tests alongside features.
+
+Rule 15: Keep documentation consistent with the code.
+
+⸻
+
+27. Instructions for Codex
+
+Start by inspecting the current repository.
+
+If the repository is empty, initialize the project.
+
+If existing code is present, review it before making changes.
+
+Then:
+
+1. Create a concise implementation plan.
+2. Identify the files and modules required.
+3. Implement the project incrementally.
+4. Write complete source files.
+5. Install dependencies where permitted.
+6. Run available tests and checks.
+7. Fix any errors found.
+8. Verify that frontend and backend communicate.
+9. Document setup and deployment instructions.
+10. Summarize completed functionality and remaining limitations.
+
+Do not stop after creating a project outline.
+
+Do not replace working functionality with mockups.
+
+Do not claim tests passed unless they were actually executed successfully.
+
+Prioritize working, end-to-end vertical slices over creating many unfinished features.
+
+If the entire project cannot be completed in one execution, finish the highest-priority working phase, preserve the repository in a runnable state, and document the exact next implementation steps.
+
+Final Deliverables
+
+Produce:
+
+* Complete frontend source code
+* Complete backend source code
+* Database models and migrations
+* Working AI integrations
+* RAG implementation
+* Agent orchestration
+* Docker configuration
+* Automated tests
+* GitHub Actions configuration
+* Professional README
+* Architecture documentation
+* Deployment instructions
+
+The final product should be a polished, functional AI application that demonstrates strong full-stack and AI engineering skills.
+
+Begin implementing AI DailyHub now.

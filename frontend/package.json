@@ -1,0 +1,9 @@
+{
+  "name": "ai-dailyhub-web", "version": "1.0.0", "private": true,
+  "engines": { "node": ">=22.12.0" },
+  "scripts": { "dev": "next dev --hostname 0.0.0.0", "build": "next build", "start": "next start --hostname 0.0.0.0", "lint": "eslint .", "typecheck": "tsc --noEmit", "test": "vitest run", "test:watch": "vitest", "test:e2e": "playwright test" },
+  "dependencies": {
+    "next": "16.4.6", "react": "19.3.1", "react-dom": "19.3.1", "@tanstack/react-query": "5.107.1", "zustand": "latest", "react-hook-form": "latest", "@hookform/resolvers": "latest", "zod": "latest", "recharts": "latest", "lucide-react": "latest", "@radix-ui/react-dialog": "latest", "@radix-ui/react-tabs": "latest", "@radix-ui/react-slot": "latest", "class-variance-authority": "latest", "clsx": "latest", "tailwind-merge": "latest", "react-markdown": "latest", "remark-gfm": "latest", "rehype-highlight": "latest", "highlight.js": "latest", "sonner": "latest"
+  },
+  "devDependencies": { "typescript": "latest", "@types/node": "latest", "@types/react": "latest", "@types/react-dom": "latest", "tailwindcss": "4.3.5", "@tailwindcss/postcss": "4.3.5", "eslint": "latest", "eslint-config-next": "16.4.6", "vitest": "latest", "@vitejs/plugin-react": "latest", "vite-tsconfig-paths": "latest", "jsdom": "latest", "@testing-library/react": "latest", "@testing-library/jest-dom": "latest", "@testing-library/user-event": "latest", "@playwright/test": "latest" }
+}
